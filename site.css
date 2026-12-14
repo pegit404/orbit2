@@ -658,9 +658,11 @@ html:has(.pg-top),html:has(.pg-top) body{overflow-x:clip}
 .bl-sw{row-gap:0}.bl-sw .bl-copy{margin-top:8px}
 /* ORBIT 名稱介紹（取代三個元素說明） */
 .bl-orbit{display:grid;gap:12px;align-content:center}
-.bl-word{width:min(100%,400px);height:auto;margin:2px 0 6px}
-:root[data-theme="light"] .bl-word path{fill:#1E1E1E}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .bl-word path{fill:#1E1E1E}}
+.bl-left{text-align:center}
+.bl-left .ab-k{display:block}
+.bl-word{font:900 clamp(44px,7vw,72px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-indent:.06em;color:#FFD60A;margin:.15em 0 .5em}
+:root[data-theme="light"] .bl-word{color:#1E1E1E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .bl-word{color:#1E1E1E}}
 .bl-orbit p{margin:0;color:var(--mute);line-height:1.8}
 .bl-orbit .bl-lead{color:var(--ink);font-weight:700;font-size:1.08rem}
 .bl-facts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}

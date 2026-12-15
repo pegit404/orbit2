@@ -655,7 +655,6 @@ const io = new IntersectionObserver(entries => {
   io.disconnect();
   mount(box, canvas, S);
 }, { rootMargin: '200px 0px' });
-// 等頁面載完、瀏覽器有空時才啟動，避免拖慢首屏
 const start = () => (window.requestIdleCallback ? requestIdleCallback(() => io.observe(box), { timeout: 1500 }) : setTimeout(() => io.observe(box), 300));
 if (document.readyState === 'complete') start();
 else window.addEventListener('load', start, { once: true });

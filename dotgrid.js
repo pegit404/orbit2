@@ -179,7 +179,7 @@ function mount(box, settings) {
   const pointer = { x: 0, y: 0, vx: 0, vy: 0, time: 0, inside: false, presence: 0 };
   const shocks = [];
   let introStart = settings.intro!==false && !reduced ? -1 : null;
-  let visible = false; // 進到畫面才開始，進場動畫才看得到
+  let visible = false; 
   let raf = 0;
   let last = 0;
 
@@ -224,7 +224,6 @@ function mount(box, settings) {
           const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
     if (width === view.width && height === view.height) return;
-    // 很高的區塊（手機版）降低解析度，避免佔用太多記憶體
     const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(settings.maxPixels / (width * height)));
     Object.assign(view, { width, height, left: rect.left, top: rect.top, ratio });
     canvas.width = Math.round(width * ratio);
@@ -451,7 +450,6 @@ function mount(box, settings) {
     raf = 0;
     if (!visible) return;
     if (introStart !== null && introStart < 0) {
-      // 從目前看得到的那一段中央開始冒出來，而不是整個區塊的正中央
       const rect = canvas.getBoundingClientRect();
       const from = Math.max(0, -rect.top), to = Math.min(view.height, innerHeight - rect.top);
       grid.centerY = Math.max(0, Math.min(view.height, (from + to) / 2));
@@ -520,7 +518,6 @@ function mount(box, settings) {
     wake();
   };
 
-  // 捲動時滑鼠沒動，但指到的圓點換了
   const client = { x: 0, y: 0, known: false };
   window.addEventListener('pointermove', event => {
     client.known = event.pointerType === 'mouse';
@@ -570,20 +567,16 @@ function mount(box, settings) {
 
 var css=document.createElement('style');
 css.textContent='.dg-host{position:relative;isolation:isolate}.dg-bg{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;overflow:hidden;pointer-events:none}.dg-bg canvas{position:absolute;inset:0;display:block;width:100%;height:100%}'+
-  /* 試玩區：登入視窗也在 main 裡，不能用 isolation，改成把內容往上疊一層 */
   '.dg-main{position:relative}.dg-main>.dg-bg{z-index:0;bottom:auto;-webkit-mask-image:linear-gradient(transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(transparent,#000 70px,#000 calc(100% - 70px),transparent)}.dg-main>.hero{z-index:1}';
 document.head.appendChild(css);
 
 function layer(host,cls){var d=document.createElement('div');d.className='dg-bg';d.setAttribute('aria-hidden','true');host.classList.add(cls);host.insertBefore(d,host.firstChild);return d}
-/* 快捲到時才建立，不影響首頁載入 */
 function lazy(box,opt){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();mount(box,Object.assign({},S,opt))}},{rootMargin:'200px 0px'});io.observe(box)}
 
-/* 動手試試 01～03：畫到 04 座駕改裝上方為止 */
 var main=document.querySelector('main.wrap'),garage=document.getElementById('s-garage');
 if(main&&garage){var top=layer(main,'dg-main');
   var fit=function(){top.style.height=Math.max(0,Math.round(garage.getBoundingClientRect().top-main.getBoundingClientRect().top-20))+'px'};
   fit();var ro=new ResizeObserver(fit);ro.observe(main);['duo','s-rank'].forEach(function(i){var e=document.getElementById(i);e&&ro.observe(e)});lazy(top)}
-/* 其他區塊 */
 var ZONES=[['#reviews'],['#plans',{baseColor:'#1f284f'}],['#faq']];
 ZONES.forEach(function(z){var e=document.querySelector(z[0]);if(e)lazy(layer(e,'dg-host'),z[1])});
 })();

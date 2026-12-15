@@ -950,7 +950,6 @@ function mount(){
     };
 }
 
-/* ---------- 卡片圖：用 canvas 畫出每個步驟 ---------- */
 var FONT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrapText(c,text,maxW){var lines=[],line='';for(var i=0;i<text.length;i++){var t=line+text[i];if(c.measureText(t).width>maxW&&line){if(/^[，。、！？：]$/.test(text[i])){line=t;continue}lines.push(line);line=text[i]}else line=t}if(line)lines.push(line);return lines}
@@ -958,19 +957,19 @@ function icon(c,k,cx,cy){
   c.save();c.translate(cx,cy);c.lineWidth=10;c.lineCap='round';c.lineJoin='round';
   var glow=c.createRadialGradient(0,0,10,0,0,150);glow.addColorStop(0,'rgba(255,128,64,.28)');glow.addColorStop(1,'rgba(255,128,64,0)');c.fillStyle=glow;c.beginPath();c.arc(0,0,150,0,7);c.fill();
   c.strokeStyle='#ff8a4c';c.fillStyle='#ff8a4c';
-  if(k===0){ // 火箭（建立帳號）
+  if(k===0){ 
     c.rotate(.6);c.beginPath();c.moveTo(0,-90);c.bezierCurveTo(34,-60,40,-10,32,50);c.lineTo(-32,50);c.bezierCurveTo(-40,-10,-34,-60,0,-90);c.closePath();c.stroke();
     c.beginPath();c.arc(0,-22,16,0,7);c.stroke();
     c.beginPath();c.moveTo(-32,14);c.lineTo(-60,62);c.lineTo(-32,50);c.moveTo(32,14);c.lineTo(60,62);c.lineTo(32,50);c.stroke();
     c.fillStyle='#ffd60a';c.beginPath();c.moveTo(-16,58);c.quadraticCurveTo(0,120,16,58);c.closePath();c.fill();
-  }else if(k===1){ // 標靶（設定目標）
+  }else if(k===1){ 
     [86,56,26].forEach(function(r){c.beginPath();c.arc(0,0,r,0,7);c.stroke()});
     c.fillStyle='#ffd60a';c.beginPath();c.arc(0,0,10,0,7);c.fill();
     c.strokeStyle='#ffd60a';c.lineWidth=5;c.beginPath();[[-24,-6,-34,-10],[-6,24,-10,34],[-20,16,-28,24]].forEach(function(p){c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3])});c.stroke();c.save();c.rotate(-Math.PI/4);c.lineWidth=9;c.strokeStyle='#ffd60a';c.beginPath();c.moveTo(14,0);c.lineTo(138,0);c.stroke();c.fillStyle='#ffd60a';c.beginPath();c.moveTo(-2,0);c.lineTo(22,-12);c.lineTo(22,12);c.closePath();c.fill();c.fillStyle='#ff8a4c';[[112,-1],[112,1]].forEach(function(f){c.beginPath();c.moveTo(f[0],0);c.lineTo(f[0]+30,f[1]*22);c.lineTo(f[0]+42,f[1]*22);c.lineTo(f[0]+14,0);c.closePath();c.fill()});c.beginPath();c.moveTo(126,0);c.lineTo(150,-20);c.lineTo(160,-20);c.lineTo(140,0);c.lineTo(160,20);c.lineTo(150,20);c.closePath();c.fill();c.restore();
-  }else if(k===2){ // 勾選清單（每天打卡）
+  }else if(k===2){ 
     rr(c,-80,-90,160,180,22);c.stroke();
     for(var i=0;i<3;i++){var y=-48+i*48;c.strokeStyle=i<2?'#ffd60a':'#ff8a4c';c.beginPath();c.moveTo(-52,y);c.lineTo(-40,y+12);c.lineTo(-18,y-12);c.stroke();c.strokeStyle='#ff8a4c';c.beginPath();c.moveTo(4,y);c.lineTo(54,y);c.stroke()}
-  }else{ // 星球（探索新世界）
+  }else{ 
     c.beginPath();c.arc(0,0,62,0,7);c.stroke();
     c.save();c.rotate(-.35);c.strokeStyle='#ffd60a';c.beginPath();c.ellipse(0,0,112,26,0,Math.PI*1.02,Math.PI*1.98);c.stroke();c.beginPath();c.ellipse(0,0,112,26,0,-.02,Math.PI*1.02);c.stroke();c.restore();
     c.fillStyle='#ffd60a';[[-92,-80,5],[96,-70,4],[80,86,6],[-70,92,4]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],p[2],0,7);c.fill()});
@@ -984,7 +983,6 @@ function cardImage(s,k){
   c.strokeStyle='#2d3770';c.lineWidth=4;rr(c,2,2,W-4,H-4,36);c.stroke();
   c.fillStyle='#ff7a3d';rr(c,48,48,96,96,24);c.fill();
   c.fillStyle='#1a1440';c.font='800 52px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(s.n,96,98);
-  /* 手機與平板上卡片縮得較小，字要畫大一點才看得清楚 */
   var sm=window.innerWidth<=1100;
   c.fillStyle='rgba(255,255,255,'+(sm?.6:.5)+')';c.font='700 '+(sm?36:26)+'px '+FONT;c.textAlign='right';c.fillText('STEP 0'+s.n,W-52,98);
   icon(c,k,W/2,330);
@@ -993,7 +991,6 @@ function cardImage(s,k){
   return cv.toDataURL('image/png');
 }
 
-/* ---------- 建立 DOM ---------- */
 var st=document.createElement('style');
 st.textContent='.circular-gallery {   position: relative;   width: 100%;   height: 100%;   overflow: hidden;   touch-action: pan-y;   user-select: none;   -webkit-user-select: none;   cursor: grab; }  .circular-gallery[data-pointer] {   cursor: pointer; }  .circular-gallery[data-dragging] {   cursor: grabbing; }  .circular-gallery-canvas {   position: absolute;   inset: 0;   display: block;   width: 100%;   height: 100%; }  .circular-gallery-labels {   position: absolute;   inset: 0;   pointer-events: none; }  .circular-gallery-label {   position: absolute;   top: 0;   left: 0;   line-height: 1.2;   white-space: nowrap;   will-change: transform, opacity; }  .circular-gallery-caption {   position: absolute;   top: 0;   left: 50%;   width: min(90%, 36rem);   text-align: center;   opacity: 0;   pointer-events: none; }  .circular-gallery-caption-text {   margin: 0;   line-height: 1.5;   opacity: 0.65; }  .circular-gallery-close {   position: absolute;   top: 12px;   right: 12px;   display: grid;   place-items: center;   width: 40px;   height: 40px;   padding: 0;   border: 0;   border-radius: 50%;   background: transparent;   color: inherit;   cursor: pointer;   opacity: 0;   pointer-events: none;   transition: opacity 0.2s ease; }  .circular-gallery-close[data-visible] {   opacity: 0.8;   pointer-events: auto; }  .circular-gallery-close[data-visible]:hover {   opacity: 1; }  .circular-gallery-close:focus-visible {   outline: 2px solid currentColor;   outline-offset: 2px; }  .circular-gallery-hidden {   position: absolute;   width: 1px;   height: 1px;   padding: 0;   margin: -1px;   overflow: hidden;   clip: rect(0, 0, 0, 0);   white-space: nowrap;   border: 0; } '+
 '#steps .sg-wrap{position:relative;height:clamp(380px,46vw,520px);margin:6px -20px 0}'+

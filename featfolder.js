@@ -245,7 +245,6 @@ style.textContent=FOLDER_CSS+
  '.fd-cap{min-height:3.4em;max-width:560px;margin:26px auto 0;color:#b7c0e8;font-size:15px;line-height:1.6;text-align:center}'+
  '.fd-wrap .folder-doc-title,.fd-wrap .folder-doc-text{flex:none}'+'.fd-wrap .folder-doc-title{color:#12173a}.fd-wrap .folder-doc-text{color:#3a4163;font-size:calc(9.5px * var(--folder-scale));line-height:1.45}'+'.fd-cap b{color:#fff}.fd-cap a{display:inline-block;margin-left:10px;padding:4px 14px;border-radius:99px;background:var(--accent);color:#0d1233;font-weight:800;text-decoration:none}'+
  '.fd-cap a:focus-visible{outline:2px solid #ffd60a;outline-offset:2px}'+
- /* 手機：紙張很小，平時只放大標題，點開放大後才顯示說明 */
  '@media(max-width:640px){.fd-wrap .folder-doc{padding:12px 8px}.fd-wrap .folder-doc-title{font-size:13px;text-align:center;overflow:visible;margin-bottom:4px}.fd-wrap .folder-doc-text{display:none}'+
  '.fd-wrap .fd-on .folder-doc{padding:9px 8px}.fd-wrap .fd-on .folder-doc-title{font-size:9.5px;text-align:left}.fd-wrap .fd-on .folder-doc-text{display:block;margin:0;font-size:7.6px;line-height:1.5}.fd-wrap .fd-on .folder-doc-line,.fd-wrap .fd-on .folder-doc-block{display:none}'+
  '.fd-cap a{display:table;margin:12px auto 0;padding:9px 22px}}';
@@ -1005,7 +1004,7 @@ applyGeometry();
     };
 
     const onDocumentDown = event => {
-      if (root.contains(event.target) || cap.contains(event.target)) return; // 說明列的「動手試試」也算在內，否則按下時連結就被移除
+      if (root.contains(event.target) || cap.contains(event.target)) return; 
       if (state.focus >= 0) {
         state.focus = -1;
         wake();

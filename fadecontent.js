@@ -1,6 +1,4 @@
 (function(){
-/* 區塊淡入（FadeContent focus 效果）：從模糊、半透明、略小浮現，1.5 秒、依序 0.14 秒；
-   捲出畫面後重置，捲回來重播。從錨點跳轉或帶 #hash 進站時直接顯示 */
 if(!('IntersectionObserver' in window)||!Element.prototype.animate)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var sels=['#about','#story','#journey','#values','#features','#steps','main.wrap','#reviews','#plans','#faq','.cta2','footer.ft'];

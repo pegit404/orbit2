@@ -9,11 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"></noscript>
 <style>
-/* VOICE: 推進號機庫控制台：冷靜的深色面板，任務完成時亮起改裝綠
-   IDEA: 7 號機庫的作業系統：任務板補給燃料，機庫改裝火箭，發射場出任務
-   PICTURE: 發射場遊戲畫面，火箭外型與數據跟著機庫改裝即時改變
-   COLOUR and TYPE: 機庫背景照、深藍黑面板、改裝綠 #46d86a、警示黃 #f2c230；Noto Sans TC
-   LAYOUT: 頂部標題與資源，分頁切換：發射任務／7 號機庫／自律任務板 */
 :root{color-scheme:dark;--pn:rgba(9,13,22,.9);--pn2:rgba(16,22,34,.94);--ln:#2a3447;--ln2:#3a465d;--ink:#e6ebf5;--mute:#8a95ab;--gr:#46d86a;--yl:#f2c230;--bl:#2f6ea6;--bl2:#3f8bd0;--rd:#ff6b5a;--fuel:#ff7a2e;--part:#9aa6b3;--cell:#39d0e0}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -93,7 +88,7 @@ button[hidden]{display:none}
 .rule{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .rule b{color:var(--yl);font-weight:700}
 .tl{list-style:none;margin:0;padding:0}
-.tl:empty{min-height:255px}#sttb:empty::after{content:"";display:block;height:216px} /* 先留位置，內容出現時版面不會跳 */
+.tl:empty{min-height:255px}#sttb:empty::after{content:"";display:block;height:216px} 
 .tl li{display:flex;align-items:center;gap:10px;padding:2px 0;border-top:1px solid #182030}
 .tl label{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}
 .tl input[type=checkbox]{width:20px;height:20px;accent-color:var(--gr);flex:none}
@@ -110,7 +105,6 @@ button[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(14,40,20,.95);border:1px solid var(--gr);color:var(--gr);padding:8px 16px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 @media (hover:none),(max-width:600px){.pad{display:grid}.kb{display:none}}
-/* 電腦：依視窗高度縮放遊戲畫面，筆電不必捲動就能看到整個遊戲區 */
 @media (hover:hover) and (min-width:761px){#v-play .col{max-width:clamp(360px,calc((100svh - 210px) * 5 / 7),540px)}}
 @media (max-width:760px){#garage{height:1500px}}
 @media (prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
@@ -186,7 +180,6 @@ const W=400,H=560,GROUND=500,TYPES=['engine','body','fins','nose'],TASK_PTS=300;
 const PLANETS=[
   {n:'月球',c:'#d9d4c7'},{n:'火星',c:'#d9603b'},{n:'木星',c:'#d9a066',band:'#b9774a'},
   {n:'土星',c:'#e3c77a',ring:1},{n:'天王星',c:'#8fd8e0'},{n:'海王星',c:'#3f6fd6'}];
-/* 與 7 號機庫相同的機體／零件資料（名稱、數據加成） */
 const HULLS=[{n:'晨曦號',body:'#eef1f8',fin:'#e8541c',hw:20,s:[40,50,0]},{n:'流星號',body:'#dff6f2',fin:'#2fb7a8',hw:15,s:[60,75,10]},{n:'極光號',body:'#ece4ff',fin:'#8f6bff',hw:22,boost:1,s:[85,90,25]}];
 const BON={nose:[[0,0,0],[0,6,4],[8,3,6]],fins:[[0,0,0],[4,4,6],[6,8,8]],engine:[[0,0,0],[0,12,10],[14,6,14]],paint:[[0,0,0],[0,0,2],[0,0,4],[0,0,8]]};
 const PAINT=[null,['#2a3f8f','#ffd24a'],['#c8402a','#2b2f3a'],['#f4f1e6','#d4a73a']];
@@ -197,10 +190,8 @@ const cv=$('cv'),ctx=cv.getContext('2d'),board=$('board'),ov=$('ov'),ovT=$('ovT'
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const DEFAULT_TASKS=['運動 20 分鐘','閱讀 30 分鐘','喝滿 8 杯水','11 點前上床','整理桌面 10 分鐘'];
 
-/* ---------- 進度（存在這台瀏覽器） ---------- */
 let prog={cleared:0,done:0,pts:0,best:0,day:todayStr(),hull:0,inst:{nose:0,fins:0,engine:0,paint:0},tasks:DEFAULT_TASKS.map((t,i)=>({id:i+1,t,done:false}))};
 const int=(v,max=Number.MAX_SAFE_INTEGER,d=0)=>Number.isInteger(v)&&v>=0&&v<=max?v:d;
-/* 讀存檔時逐欄檢查，壞掉的欄位改用預設值 */
 function readProg(raw){
   const s=JSON.parse(raw);if(!s||!Array.isArray(s.tasks))return null;
   const done=int(s.done),inst=s.inst||{},p={cleared:int(s.cleared,PLANETS.length),done,pts:int(s.pts),best:int(s.best),
@@ -211,13 +202,11 @@ function readProg(raw){
   return p;
 }
 try{prog=readProg(localStorage.getItem('pushProg'))||prog}catch(e){}
-/* claimed：今天已領過點數的任務名稱，刪除或重整清單都不能重領 */
 if(!Array.isArray(prog.claimed))prog.claimed=prog.tasks.filter(t=>t.done).map(t=>t.t);
 function newDay(){if(prog.day===todayStr())return false;prog.day=todayStr();prog.claimed=[];prog.tasks.forEach(t=>t.done=false);return true}
 newDay();
 const save=()=>{try{localStorage.setItem('pushProg',JSON.stringify(prog))}catch(e){}};
 save();
-/* 階段解鎖：每一階需要「一天任務全部完成」的燃料（5 項 × 300 = 1,500），第 n 階門檻為前一階的 2 倍 */
 const STAGE_FUEL=DEFAULT_TASKS.length*TASK_PTS;
 if(typeof prog.taskFuel!=='number')prog.taskFuel=prog.done*TASK_PTS;
 const needFor=lv=>STAGE_FUEL*2**(lv-1);
@@ -230,7 +219,6 @@ let spawnT=0,raf=0,last=0,shake=0,flash=0,launchT=0,rocketY=0,scale=1,buff;
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 
-/* ---------- 改裝數據 → 遊戲加成 ---------- */
 function calcBuff(){
   const s=HULLS[prog.hull].s.slice();
   for(const k in BON){const b=BON[k][prog.inst[k]|0]||[0,0,0];s[0]+=b[0];s[1]+=b[1];s[2]+=b[2]}
@@ -239,7 +227,6 @@ function calcBuff(){
   $('buff').innerHTML=`<span>座駕 <b>${esc(HULLS[prog.hull].n)}</b></span><span>接取寬度 <b>${buff.w}</b></span><span>移動速度 <b>${buff.sp}</b></span><span>分數加成 <b>+${buff.mult}%</b></span>`;
 }
 
-/* ---------- 共用數字 ---------- */
 function chips(){
   $('cPts').textContent=fmt(prog.pts);$('cDone').textContent=prog.done+' 件';
   $('tPts').textContent=fmt(prog.pts);$('tDone').textContent=prog.done;
@@ -247,7 +234,6 @@ function chips(){
   syncGarage();
 }
 
-/* ---------- 分頁 ---------- */
 const VIEWS=['tasks','play','hangar'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tasks';
@@ -258,7 +244,6 @@ function route(){
   if(v==='play')size();
 }
 addEventListener('hashchange',route);
-/* 另一個分頁存檔時，這個分頁跟著更新，避免用舊資料蓋掉 */
 addEventListener('storage',e=>{
   if(e.key!=='pushProg'||!e.newValue)return;
   let p=null;try{p=readProg(e.newValue)}catch(x){}
@@ -266,7 +251,6 @@ addEventListener('storage',e=>{
   prog=p;calcBuff();renderTasks();if(state==='ready')intro();
 });
 
-/* ---------- 與 7 號機庫溝通 ---------- */
 let garageReady=false;
 function syncGarage(){const f=$('garage');if(garageReady&&f.contentWindow)f.contentWindow.postMessage({cfg:{points:prog.pts,done:prog.done,hull:prog.hull,inst:prog.inst}},'*')}
 addEventListener('message',e=>{
@@ -280,7 +264,6 @@ addEventListener('message',e=>{
     save();calcBuff();chips();if(state==='ready')intro();if(state!=='play')draw(performance.now());toast('改裝已同步到發射場')}
 });
 
-/* ---------- 航線與任務板 ---------- */
 function renderRoute(){
   if(!$('route'))return;
   $('route').innerHTML=PLANETS.map((p,i)=>{const lv=i+1,open=isOpen(lv),clr=lv<=prog.cleared;
@@ -301,12 +284,11 @@ function renderTasks(){
 $('route')&&$('route').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b||state==='play'||state==='launch')return;const lv=+b.dataset.l;
   if(!isOpen(lv)){showOv('「'+PLANETS[lv-1].n+'」尚未解鎖',prog.cleared<lv-1?'先抵達前一站。':lockMsg(lv),'回到目前關卡',intro,'去完成任務',()=>location.hash='tasks');return}
   cur=lv;renderRoute();setupLevel();intro()});
-/* 頁面一直開著時，過了午夜也要重新開始 */
 function checkDay(){if(newDay()){save();renderTasks()}}
 setInterval(checkDay,30000);document.addEventListener('visibilitychange',checkDay);
 $('tl').addEventListener('change',e=>{newDay();const id=+e.target.dataset.id;const t=prog.tasks.find(x=>x.id===id);if(!t||t.done)return;
   const before=PLANETS.map((_,i)=>isOpen(i+1));
-  t.paid=prog.claimed.length<DEFAULT_TASKS.length; /* 每天最多 5 項有獎勵 */
+  t.paid=prog.claimed.length<DEFAULT_TASKS.length; 
   t.done=true;prog.claimed.push(t.t);
   if(t.paid){prog.done++;prog.pts+=TASK_PTS;prog.taskFuel+=TASK_PTS}
   save();renderTasks();renderRoute();
@@ -316,7 +298,6 @@ $('tl').addEventListener('change',e=>{newDay();const id=+e.target.dataset.id;con
   if(state==='won')wonOv();else if(state==='ready')intro()});
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;prog.tasks=prog.tasks.filter(t=>t.id!==+b.dataset.del);save();renderTasks()});
 $('add').addEventListener('submit',e=>{e.preventDefault();const v=$('newTask').value.trim();if(!v){toast('先輸入任務名稱，再按新增');$('newTask').focus();return}newDay();const got=prog.claimed.includes(v);prog.tasks.push({id:Date.now(),t:v,done:got});if(got)toast('這項任務今天已經完成過了');$('newTask').value='';save();renderTasks()});
-/* 重整當天初始任務：清單換回預設任務；今天已勾選的同名任務保持完成，避免重複領點數 */
 let restoreArm=0,restoreT=0;
 $('restore').addEventListener('click',()=>{
   if(!restoreArm){restoreArm=1;$('restore').textContent='再按一次確認重整';clearTimeout(restoreT);restoreT=setTimeout(()=>{restoreArm=0;$('restore').textContent='重整當天初始任務'},3000);return}
@@ -329,7 +310,6 @@ $('reset').addEventListener('click',()=>{
   if(!resetArm){resetArm=1;$('reset').textContent='再按一次確認清除';setTimeout(()=>{resetArm=0;$('reset').textContent='清除所有進度'},3000);return}
   try{localStorage.removeItem('pushProg')}catch(e){}location.hash='';location.reload()});
 
-/* ---------- 遊戲流程 ---------- */
 function size(){const r=board.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;scale=r.width/W;ctx.setTransform(d*scale,0,0,d*scale,0,0);draw(performance.now())}
 const ro=new ResizeObserver(size);ro.observe(board);
 function hud(){
@@ -437,12 +417,10 @@ function rocket(t){
   const p=TYPES.reduce((s,k)=>s+pp(k),0)/TYPES.length;
   ctx.save();ctx.translate(0,-rocketY);
   ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(30,60,110,.55)';ctx.lineWidth=2;rocketPath(hw,m.nose);ctx.stroke();ctx.setLineDash([]);
-  /* 尾翼 */
   const fl=m.fins==1?1.45:m.fins==2?.85:1,fh=m.fins==1?62:m.fins==2?44:50;
   ctx.globalAlpha=a('fins');ctx.fillStyle=fin;
   if(h.boost)for(const sx of[-1,1]){const bx=cx+sx*(hw+7);ctx.beginPath();ctx.moveTo(bx-7,b);ctx.lineTo(bx-7,b-85);ctx.quadraticCurveTo(bx,b-110,bx+7,b-85);ctx.lineTo(bx+7,b);ctx.fill()}
   for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(cx+sx*hw,b-fh);ctx.lineTo(cx+sx*(hw+18*fl),b+2);ctx.lineTo(cx+sx*hw,b-4);ctx.fill()}
-  /* 機身：由下往上一段段接上 */
   ctx.globalAlpha=1;const pb=pp('body');
   if(pb>0){ctx.save();ctx.beginPath();ctx.rect(cx-hw-4,b-150*pb,hw*2+8,150*pb+2);ctx.clip();
     const g=ctx.createLinearGradient(cx-hw,0,cx+hw,0);g.addColorStop(0,shade(body,-.35));g.addColorStop(.4,shade(body,.3));g.addColorStop(1,shade(body,-.4));
@@ -453,11 +431,9 @@ function rocket(t){
     ctx.fillStyle='#5aa8d8';for(let i=0;i<3;i++){ctx.globalAlpha=.5+.5*Math.sin(t/200+i);ctx.fillRect(cx-9+i*7,b-92,5,5)}ctx.globalAlpha=1;
     if(m.fins==2&&pp('fins')>=1){ctx.fillStyle=shade(fin,-.25);ctx.fillRect(cx-3,b-fh,6,fh)}
     ctx.restore()}
-  /* 鼻錐 */
   ctx.save();ctx.beginPath();ctx.rect(cx-hw-4,b-240,hw*2+8,90);ctx.clip();
   ctx.globalAlpha=a('nose');const gn=ctx.createLinearGradient(cx-hw,0,cx+hw,0);gn.addColorStop(0,shade(fin,-.3));gn.addColorStop(.4,shade(fin,.25));gn.addColorStop(1,shade(fin,-.35));
   ctx.fillStyle=gn;rocketPath(hw,m.nose);ctx.fill();ctx.restore();
-  /* 引擎 */
   ctx.globalAlpha=a('engine');
   const nb=m.engine==2?3:1;ctx.fillStyle='#4a5468';
   for(let i=0;i<nb;i++){const ex=nb===1?cx:cx+(i-1)*hw*.6,ew=nb===1?hw*(m.engine==1?.75:.6):hw*.3;ctx.beginPath();ctx.moveTo(ex-ew*.6,b);ctx.lineTo(ex+ew*.6,b);ctx.lineTo(ex+ew,b+8);ctx.lineTo(ex-ew,b+8);ctx.fill()}
@@ -466,7 +442,6 @@ function rocket(t){
   ctx.fillStyle='#2a1d12';ctx.font='700 13px "Noto Sans TC",sans-serif';ctx.textAlign='center';
   if(state!=='launch')ctx.fillText(h.n+'　組裝 '+Math.round(p*100)+'%',cx-10,GROUND+30);
 }
-/* ---------- 繪圖 ---------- */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function scene(t){
   const g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,'#6cc4f5');g.addColorStop(.75,'#bfe6f7');g.addColorStop(1,'#ffe3bf');
@@ -510,33 +485,26 @@ function robot(t){
   const x=player.x,y=GROUND,w=player.w,mv=keys.r-keys.l+hold||(target!==null?Math.sign(target-x):0);
   if(mv)cartFace=mv>0?1:-1;
   const bob=mv&&state==='play'?Math.sin(t/60)*1.2:0,top=y-44+bob,bot=y-13,tw=w/2,bw=w*.42,f=cartFace;
-  /* 影子 */
   ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,y+2,tw+4,5,0,0,7);ctx.fill();
-  /* 後輪 */
   const wheel=(wx,wy,r)=>{ctx.fillStyle='#8a929e';ctx.fillRect(wx-1.5,wy-r-5,3,5);
     ctx.fillStyle='#3a3f48';ctx.beginPath();ctx.arc(wx,wy,r,0,7);ctx.fill();ctx.fillStyle='#c9d2e2';ctx.beginPath();ctx.arc(wx,wy,r*.45,0,7);ctx.fill();
     const a=x/r;ctx.strokeStyle='#3a3f48';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+Math.cos(a)*r*.45,wy+Math.sin(a)*r*.45);ctx.stroke()};
   wheel(x-bw+8,y-6,4.5);wheel(x+bw-8,y-6,4.5);
-  /* 把手（在後方，往上翹） */
   const hx=x-f*tw;
   ctx.lineCap='round';ctx.lineJoin='round';
   ctx.strokeStyle='#7d8796';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(hx,top+2);ctx.lineTo(hx-f*8,top-16);ctx.lineTo(hx-f*20,top-18);ctx.stroke();
   ctx.strokeStyle='#e6ebf3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,top+2);ctx.lineTo(hx-f*8,top-16);ctx.lineTo(hx-f*20,top-18);ctx.stroke();
-  /* 布袋 */
   ctx.fillStyle='#1c2b52';ctx.beginPath();ctx.moveTo(x-tw+3,top+3);ctx.lineTo(x+tw-3,top+3);ctx.lineTo(x+tw-6,top+9);ctx.lineTo(x-tw+6,top+9);ctx.fill();
   const g=ctx.createLinearGradient(x-tw,0,x+tw,0);g.addColorStop(0,'#2a3e74');g.addColorStop(.45,'#3d5598');g.addColorStop(1,'#26386a');
   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-tw+2,top+6);ctx.quadraticCurveTo(x,top+11,x+tw-2,top+6);ctx.lineTo(x+bw,bot);ctx.quadraticCurveTo(x,bot+3,x-bw,bot);ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-tw*.55,top+12);ctx.quadraticCurveTo(x-tw*.5,top+22,x-bw*.55,bot-4);ctx.stroke();
-  /* 金屬框：上緣、立柱、X 撐桿、底槓 */
   const bar=(x1,y1,x2,y2,wd)=>{ctx.strokeStyle='#7d8796';ctx.lineWidth=wd+1.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
     ctx.strokeStyle='#eef2f8';ctx.lineWidth=wd*.45;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
   bar(x-tw+1,top+5,x-bw,bot,3);bar(x+tw-1,top+5,x+bw,bot,3);
   bar(x-bw*.55,bot,x+bw*.1,top+14,2.5);bar(x+bw*.55,bot,x-bw*.1,top+14,2.5);
   bar(x-bw-1,bot,x+bw+1,bot,3.5);
   bar(x-tw,top+4,x+tw,top+4,4);
-  /* 扣環 */
   ctx.fillStyle='#d9c27a';for(let i=1;i<6;i++){const gx=x-tw+i*w/6;ctx.beginPath();ctx.arc(gx,top+8,1.6,0,7);ctx.fill()}
-  /* 前輪 */
   wheel(x-bw+2,y-5,6);wheel(x+bw-2,y-5,6);
   ctx.lineCap='butt';
 }
@@ -554,12 +522,10 @@ function draw(t){
   if(flash>0){ctx.fillStyle='rgba(232,70,58,'+flash+')';ctx.fillRect(0,0,W,H)}
 }
 
-/* ---------- 操作 ---------- */
 const km={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
 addEventListener('keydown',e=>{
   if($('v-play').hidden||(e.target.closest&&e.target.closest('input,textarea,select,button.del')))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  /* 焦點在按鈕或連結上時，Enter（與遊戲視窗內的空白鍵）交給瀏覽器觸發那顆按鈕，避免一次按鍵執行兩個動作 */
   const on=e.target.closest&&e.target.closest('a,button');
   if(on&&(e.key==='Enter'||(e.key===' '&&ov.contains(on))))return;
   if(e.repeat&&!km[e.key]){if(e.key===' ')e.preventDefault();return}
@@ -574,7 +540,6 @@ board.addEventListener('pointerdown',e=>{if(state!=='play')return;drag=true;targ
 addEventListener('pointermove',e=>{if(drag&&state==='play')target=toX(e)});
 const drop=()=>{drag=false;target=null};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-/* 切到別的視窗時收不到放開按鍵的事件，先全部放開 */
 addEventListener('blur',()=>{keys.l=keys.r=hold=0;drop()});
 for(const b of $('pad').children){
   b.addEventListener('pointerdown',e=>{e.preventDefault();hold=+b.dataset.d;target=null});

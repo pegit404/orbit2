@@ -7,11 +7,9 @@
 <title>實機預覽｜推進號</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY0IiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjExMCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjMwIiBmaWxsPSIjMTExMTExIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyLDE1Mikgc2NhbGUoMy4yMzYpIj48cGF0aCBkPSJNMTQsNDggTDE0LDE0IEw0OCwxNCBNMTcyLDE0IEwyMDYsMTQgTDIwNiw0OCBNMjA2LDE3MiBMMjA2LDIwNiBMMTcyLDIwNiBNNDgsMjA2IEwxNCwyMDYgTDE0LDE3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDExMCAxMTApIj48ZWxsaXBzZSBjeD0iMTEwIiBjeT0iMTEwIiByeD0iMTAwIiByeT0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRDYwQSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9nPgo8Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTAiIHI9IjcyIiBmaWxsPSIjRkZENjBBIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjQikiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0yMiAxMTAgMTEwKSI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjExMCIgcng9IjEwMCIgcnk9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjJCMkIiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNiw5Nikgcm90YXRlKDQwKSBzY2FsZSgyLjEpIj4KPHBhdGggZD0iTTAsLTIyIEM4LC0xNCAxMCwtMiA4LDEyIEwtOCwxMiBDLTEwLC0yIC04LC0xNCAwLC0yMiBaIE0tOCwzIEwtMTUsMTYgTC04LDEyIFogTTgsMyBMMTUsMTYgTDgsMTIgWiBNLTQsMTIgTDAsMjEgTDQsMTIgWiIgZmlsbD0iIzJCMkIyQiIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIwIiBjeT0iLTUiIHI9IjMuNiIgZmlsbD0iI0ZGRDYwQSIvPgo8L2c+PC9nPjwvc3ZnPg==">
 <meta name="color-scheme" content="dark">
-<script>/* 全站固定深色：外部若把 data-theme 改成其他值，立即改回 dark */(function(){var h=document.documentElement;function f(){if(h.getAttribute("data-theme")!=="dark")h.setAttribute("data-theme","dark")}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["data-theme"]})})()</script>
+<script>(function(){var h=document.documentElement;function f(){if(h.getAttribute("data-theme")!=="dark")h.setAttribute("data-theme","dark")}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["data-theme"]})})()</script>
 <link rel="stylesheet" href="site.css?v=8">
 <style>
-/* VOICE 冷靜的展示台 / IDEA 把網站放進真實裝置的外殼裡看 / PICTURE 置中的手機、平板或筆電外框
-   COLOUR 沿用網站深藍與橘色 / TYPE 沿用 site.css / LAYOUT 標題、切換列、裝置舞台 */
 .pv{padding:48px max(5vw,16px) 64px;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#141a4a,#070a24 70%)}
 .pv .hd{margin:0 auto 22px;max-width:760px;text-align:center}
 .pv .hd h2{color:#fff}
@@ -85,7 +83,7 @@
     laptop:{n:'電腦',w:1440,h:900,bez:16,rad:18,srad:6,notch:null,rot:false,base:true}};
   const $=id=>document.getElementById(id);
   const stage=$('pvStage'),dev=$('pvDev'),scr=$('pvScr'),fr=$('pvFrame'),notch=$('pvNotch'),base=$('pvBase'),meta=$('pvMeta'),rotB=$('pvRot');
-  let cur='phone',land=null; /* land：true 橫向、false 直向、null 自動（平板看改裝台時橫向） */
+  let cur='phone',land=null; 
   try{const s=JSON.parse(localStorage.getItem('pj-preview')||'null');if(s&&DEV[s.d]){cur=s.d;land=s.l===true?true:null}}catch(e){}
   function save(){try{localStorage.setItem('pj-preview',JSON.stringify({d:cur,l:land}))}catch(e){}}
   function layout(){
@@ -97,7 +95,7 @@
     dev.style.setProperty('--rad',(d.rad*k)+'px');dev.style.setProperty('--srad',(d.srad*k)+'px');
     stage.style.minHeight=(oh*k+(d.base?30:10))+'px';
     scr.style.left=scr.style.top=(d.bez*k)+'px';scr.style.width=(w*k)+'px';scr.style.height=(h*k)+'px';
-    const sb=d.notch&&!L?d.notch[1]:0; /* 直向手機：網頁從瀏海下方開始，像真機的狀態列 */
+    const sb=d.notch&&!L?d.notch[1]:0; 
     fr.style.top=(sb*k)+'px';fr.style.width=w+'px';fr.style.height=(h-sb)+'px';fr.style.transform='scale('+k+')';
     if(d.notch&&!L){notch.hidden=false;notch.style.width=(d.notch[0]*k)+'px';notch.style.height=(d.notch[1]*k)+'px';notch.style.top=(d.bez*k)+'px'}else notch.hidden=true;
     base.hidden=!d.base;

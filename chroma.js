@@ -19,7 +19,6 @@ css.textContent=
 '.chroma-card.chroma-on>.chroma-mono{opacity:0;transition-duration:.25s}'+
 '.chroma-card.chroma-on>.chroma-card-glow{opacity:var(--chroma-border);transition-duration:.25s}'+
 '@media (prefers-reduced-motion:reduce){.chroma-card>span{transition:none!important}}'+
-/* 特效只給電腦尺寸：手機、平板（含橫向）與觸控裝置一律顯示原色 */
 '@media (max-width:1200px),(hover:none),(pointer:coarse){.chroma-wash,.chroma-mono,.chroma-card-glow{display:none}}';
 document.head.appendChild(css);
 root.classList.add('chroma-grid');

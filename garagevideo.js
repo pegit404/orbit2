@@ -36,7 +36,6 @@ css.textContent=
 '.gv-act a{border:0;background:#ff8247;color:#0d1233}'+
 '.gv-act button:focus-visible,.gv-act a:focus-visible{outline:2px solid #ffd60a;outline-offset:2px}'+
 '.gv-list li{align-content:start}.gv-list span{text-wrap:pretty}.gv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:16px}.gv-head h3{margin:0 0 4px}.gv-head p{margin:0;color:#b7c0e8}'+'@media (min-width:621px){.gv-list li{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}}@media (max-width:999px) and (min-width:621px){.gv-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:620px){.gv-list{grid-template-columns:minmax(0,1fr)}}'+
-/* 電腦：影片在左、步驟在右，一個畫面就能看完 */
 '@media (min-width:1000px){.gv{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}.gv-list{grid-template-columns:minmax(0,1fr);gap:8px}.gv-list li{grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:9px 14px}}'+
 '@media (prefers-reduced-motion:reduce){.gv::before,.gv.gv-play .gv-vid::after{animation:none}.gv-vid,.gv-list li{transition:none;transform:none;opacity:1}}';
 document.head.appendChild(css);
@@ -59,7 +58,7 @@ v.addEventListener('ended',function(){wrap.classList.remove('gv-play');wrap.clas
 wrap.querySelector('.gv-re').addEventListener('click',play);
 if(reduce){wrap.classList.add('gv-in');v.preload='metadata';v.setAttribute('poster','launch-end.jpg');v.controls=true;return}
 var seen=false;
-if('IntersectionObserver' in window){/* 影片 3.7MB：捲到前一個畫面高度時才開始下載 */
+if('IntersectionObserver' in window){
 var pre=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){pre.disconnect();v.preload='auto'}},{rootMargin:'100% 0px'});pre.observe(wrap);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting){wrap.classList.add('gv-in');if(!seen||v.ended){seen=true;setTimeout(play,500)}else if(v.paused&&!v.ended)v.play().catch(function(){})}
